@@ -60,6 +60,7 @@
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; scroll-padding-top: 88px; }
       body {
+        position: relative;
         margin: 0;
         min-width: 320px;
         background: var(--paper);
@@ -321,7 +322,7 @@
         transition: transform 0.5s var(--expressive);
       }
       .plane:hover { transform: translateX(4px); }
-      .plane svg { width: 34px; height: 44px; justify-self: center; color: var(--card-on); }
+      .plane svg { width: 44px; height: 44px; justify-self: center; color: var(--card-on); }
       .plane.fav { outline: 2px solid var(--red); }
       .plane .rank { font-size: 0.8rem; opacity: 0.6; }
       .plane.fav .rank { color: var(--red); opacity: 1; }
@@ -330,6 +331,13 @@
         display: flex; justify-content: space-between; gap: 16px; padding-top: 30px; margin-top: 20px;
         border-top: 2px solid var(--text); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
       }
+      .made-with-love {
+        position: absolute; right: 18px; bottom: 14px; margin: 0;
+        font-size: 0.72rem; letter-spacing: 0.12em; text-transform: lowercase;
+        opacity: 0.65; transition: opacity 0.3s var(--ease);
+      }
+      .made-with-love:hover { opacity: 1; }
+      .made-with-love span { color: var(--red); }
 
       /* Afterburner flyby */
       .flyby {
@@ -339,7 +347,7 @@
       }
       [data-theme="night"] .flyby { color: #8fa6b8; }
       .flyby.go { animation: flyby 1.7s cubic-bezier(0.55, 0, 0.3, 1) forwards; }
-      .flyby .flame { fill: url(#flame); animation: flicker 0.08s linear infinite alternate; transform-origin: 100px 280px; }
+      .flyby .flame { fill: url(#flame); animation: flicker 0.08s linear infinite alternate; transform-origin: 100px 264px; }
 
       .mobile-nav { display: none; }
 
@@ -388,6 +396,7 @@
         .panel { border-radius: 34px; padding: 26px 20px; }
         .section-index { display: none; }
         footer { flex-direction: column; }
+        .made-with-love { right: 14px; bottom: 78px; }
         .mobile-nav {
           position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px;
           display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 999px;
@@ -403,7 +412,7 @@
     </style>
   </head>
   <body>
-    <!-- Su-34 planform (top view, nose up). Left half is mirrored. -->
+    <!-- Aircraft top-view planforms (nose up, seamless symmetrical paths). -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
@@ -411,15 +420,53 @@
           <stop offset="0.35" stop-color="#ffb547" />
           <stop offset="1" stop-color="#d0202f" stop-opacity="0" />
         </linearGradient>
+
+        <!-- Su-34 Fullback: wide duckbill nose, canards, Khibiny wingtip pods, massive tail sting -->
         <symbol id="su34" viewBox="0 0 200 300">
-          <g fill="currentColor">
-            <path id="su34-half" d="M100 6 C93 6 89.5 12 88.5 22 L87.5 44 L87 70 L86.5 88 L62 101 L61 108 L85 106.5 L82.5 118 L22 194 L22 207 L70 209 L73 225 L42 254 L43 265 L76 259.5 L79.5 274 L91.5 274 L94 294 L100 297 Z" />
-            <use href="#su34-half" transform="matrix(-1 0 0 1 200 0)" />
-          </g>
+          <path fill="currentColor" d="M100 6 C93.5 6 89 13 86.5 25 C84.5 36 83 52 81.5 70 C80.5 80 79.5 86 78.5 91 L55.5 108 L55 115.5 L76.5 111 L73.5 121 L12 178 L12 172 L9 172 L9 198 L12.5 198 L12.5 195 L67.5 198 L68.5 213 L37 241 L37 254 L68.5 247 L71 255 L74.5 265 L85.5 265 L88 255 L91 255 L91.5 286 C92.5 292 95.5 294 100 294 C104.5 294 107.5 292 108.5 286 L109 255 L112 255 L114.5 265 L125.5 265 L129 255 L131.5 247 L163 254 L163 241 L131.5 213 L132.5 198 L187.5 195 L187.5 198 L191 198 L191 172 L188 172 L188 178 L126.5 121 L123.5 111 L145 115.5 L144.5 108 L121.5 91 C120.5 86 119.5 80 118.5 70 C117 52 115.5 36 113.5 25 C111 13 106.5 6 100 6 Z" />
           <g fill="rgba(0,0,0,.28)">
-            <rect x="77" y="220" width="4" height="40" rx="2" />
-            <rect x="119" y="220" width="4" height="40" rx="2" />
-            <ellipse cx="100" cy="54" rx="9" ry="16" />
+            <rect x="71" y="208" width="4" height="44" rx="2" />
+            <rect x="125" y="208" width="4" height="44" rx="2" />
+            <ellipse cx="100" cy="52" rx="10" ry="15" />
+          </g>
+        </symbol>
+
+        <!-- Su-35S Flanker-E: slender pointed nose, smooth LERX (no canards), wingtip pods, shorter sting -->
+        <symbol id="su35s" viewBox="0 0 200 300">
+          <path fill="currentColor" d="M100 14 C96.5 25 93 44 91 64 C89 76 81 88 76.5 105 C74.5 112 73 117 71.5 121 L9.5 178 L9.5 171 L6.5 171 L6.5 198 L10 198 L10 195.5 L68 199.5 L69 214 L36.5 242 L36.5 255.5 L69.5 249.5 L72 260 L75 273 L86.5 273 L89 261 L94.5 261 L96.5 279 C97.5 281.5 98.8 282 100 282 C101.2 282 102.5 281.5 103.5 279 L105.5 261 L111 261 L113.5 273 L125 273 L128 260 L130.5 249.5 L163.5 255.5 L163.5 242 L131 214 L132 199.5 L190 195.5 L190 198 L193.5 198 L193.5 171 L190.5 171 L190.5 178 L128.5 121 C127 117 125.5 112 123.5 105 C119 88 111 76 109 64 C107 44 103.5 25 100 14 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <rect x="71" y="205" width="3.5" height="47" rx="1.75" />
+            <rect x="125.5" y="205" width="3.5" height="47" rx="1.75" />
+            <ellipse cx="100" cy="60" rx="5.2" ry="17" />
+          </g>
+        </symbol>
+
+        <!-- Su-57 Felon: faceted nose, LEVCON cheeks, broad diamond wing with forward-swept TE, wide-set nozzles -->
+        <symbol id="su57" viewBox="0 0 200 300">
+          <path fill="currentColor" d="M100 18 L89.5 48 L85 66 L72 96 L69.5 111 L72 113.5 L7.5 179 L7.5 197 L61.5 184 L63.5 206 L29 242 L29 255 L65 246 L67.5 262 L70 272 L82.5 272 L85 258 L93.5 258 L96.5 276 L100 282 L103.5 276 L106.5 258 L115 258 L117.5 272 L130 272 L132.5 262 L135 246 L171 255 L171 242 L136.5 206 L138.5 184 L192.5 197 L192.5 179 L128 113.5 L130.5 111 L128 96 L115 66 L110.5 48 L100 18 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <path d="M100 44 L106 58 L104 82 L100 88 L96 82 L94 58 Z" />
+            <path d="M66 206 L71 206 L68 242 L63 242 Z" />
+            <path d="M134 206 L129 206 L132 242 L137 242 Z" />
+          </g>
+        </symbol>
+
+        <!-- MiG-31 Foxhound: needle nose, abrupt boxy side intakes, slab fuselage, clipped wings, close twin nozzles -->
+        <symbol id="mig31" viewBox="0 0 200 300">
+          <path fill="currentColor" d="M100 8 L93.5 38 L90 70 L88.5 92 L71.5 102 L70.5 127 L65.5 134 L16 177.5 L16 198 L71 193 L71 221 L40 251 L40 266 L74 261 L77.5 274 L80.5 289.5 L96.5 289.5 L98.5 279 L100 279 L101.5 279 L103.5 289.5 L119.5 289.5 L122.5 274 L126 261 L160 266 L160 251 L129 221 L129 193 L184 198 L184 177.5 L134.5 134 L129.5 127 L128.5 102 L111.5 92 L110 70 L106.5 38 L100 8 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <rect x="96" y="45" width="8" height="38" rx="4" />
+            <path d="M72 214 L77 214 L76 268 L71 268 Z" />
+            <path d="M128 214 L123 214 L124 268 L129 268 Z" />
+          </g>
+        </symbol>
+
+        <!-- Tu-160 White Swan: long slender fuselage, blended glove, variable-sweep wings, paired nacelles, cruciform tail -->
+        <symbol id="tu160" viewBox="0 0 280 300">
+          <path fill="currentColor" d="M140 8 C136.5 20 133.5 38 132 58 L131.5 72 C128 95 114 115 93 137 L9 191 L9 200 L96 171 L106 173 L108 190 L122 190 L124 179 C127.5 182 130 188 130.5 196 L131.5 250 L101 275 L101 286 L134 279 L137 290 C138 292.5 139 293 140 293 C141 293 142 292.5 143 290 L146 279 L179 286 L179 275 L148.5 250 L149.5 196 C150 188 152.5 182 156 179 L158 190 L172 190 L174 173 L184 171 L271 200 L271 191 L187 137 C166 115 152 95 148.5 72 L148 58 C146.5 38 143.5 20 140 8 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <path d="M135.5 40 Q140 35 144.5 40 L144.5 46 Q140 42 135.5 46 Z" />
+            <rect x="138" y="222" width="4" height="66" rx="2" />
           </g>
         </symbol>
       </defs>
@@ -586,10 +633,10 @@
           </div>
           <ul class="hangar">
             <li class="plane fav"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-34</span><span class="label mono">Fullback</span></span><span class="rank mono">#1 ★</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-35S</span><span class="label mono">Flanker-E</span></span><span class="rank mono">#2</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-57</span><span class="label mono">Felon</span></span><span class="rank mono">#3</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">MiG-31</span><span class="label mono">Foxhound</span></span><span class="rank mono">#4</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Tu-160</span><span class="label mono" data-i18n="swan">White Swan</span></span><span class="rank mono">#5</span></li>
+            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su35s" /></svg><span><span class="value">Su-35S</span><span class="label mono">Flanker-E</span></span><span class="rank mono">#2</span></li>
+            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su57" /></svg><span><span class="value">Su-57</span><span class="label mono">Felon</span></span><span class="rank mono">#3</span></li>
+            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#mig31" /></svg><span><span class="value">MiG-31</span><span class="label mono">Foxhound</span></span><span class="rank mono">#4</span></li>
+            <li class="plane"><svg viewBox="0 0 280 300" aria-hidden="true"><use href="#tu160" /></svg><span><span class="value">Tu-160</span><span class="label mono" data-i18n="swan">White Swan</span></span><span class="rank mono">#5</span></li>
           </ul>
         </article>
       </section>
@@ -600,6 +647,8 @@
       </footer>
     </main>
 
+    <p class="made-with-love mono">made with love <span aria-hidden="true">♥</span></p>
+
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="#about"><span class="material-symbols-rounded">person</span><span data-i18n="about">About</span></a>
       <a href="#links"><span class="material-symbols-rounded">link</span><span data-i18n="links">Links</span></a>
@@ -608,7 +657,7 @@
     </nav>
 
     <svg class="flyby" id="flyby" viewBox="0 0 200 330" aria-hidden="true">
-      <path class="flame" d="M84 272 L92 272 L88 330 Z M108 272 L116 272 L112 330 Z" />
+      <path class="flame" d="M75 264 L85 264 L80 326 Z M115 264 L125 264 L120 326 Z" />
       <use href="#su34" width="200" height="300" />
     </svg>
 
