@@ -246,21 +246,52 @@
       .clock .colon { animation: blink 1s steps(2) infinite; }
       .clock-meta { text-align: center; font-size: 0.74rem; line-height: 1.35; text-transform: uppercase; letter-spacing: 0.1em; }
       .mini {
-        position: relative; overflow: hidden; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 999px;
+        --heat: 0; --jx: 0px; --jy: 0px;
+        position: relative; overflow: hidden; width: 100%; height: 100%; padding: 0; border-radius: 999px;
+        border: 2px solid rgba(255, 132, 46, calc(var(--heat) * 0.92));
         display: grid; place-items: center; font: inherit; cursor: pointer;
-        transition: transform 0.55s var(--expressive), background-color var(--speed) linear;
+        user-select: none; -webkit-user-select: none; touch-action: none;
+        box-shadow:
+          0 0 calc(var(--heat) * 44px) rgba(255, 88, 24, calc(var(--heat) * 0.78)),
+          inset 0 0 calc(var(--heat) * 28px) rgba(255, 196, 82, calc(var(--heat) * 0.5));
+        transform: translate(var(--jx), var(--jy)) scale(calc(1 - var(--heat) * 0.03));
+        transition: transform 0.5s var(--expressive), background-color var(--speed) linear, border-color 0.15s linear;
       }
-      .mini:hover { transform: translateY(-2px); }
-      .mini:active { transform: scale(0.95); }
-      .mini > div { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; }
-      .mini .material-symbols-rounded { font-size: 34px; transition: transform 0.6s var(--expressive); }
-      .mini:hover .material-symbols-rounded { transform: scale(1.1); }
-      .mini small { font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; }
+      .mini.heating { transition: background-color var(--speed) linear; }
+      .mini:not(.heating):hover { transform: translateY(-2px); }
+      .mini > div {
+        position: relative; z-index: 2; display: grid; justify-items: center; gap: 3px;
+        text-shadow: 0 2px 10px rgba(18, 6, 4, calc(var(--heat) * 0.92));
+      }
+      .mini .material-symbols-rounded {
+        font-size: 34px;
+        color: color-mix(in srgb, #fff7d1 calc(var(--heat) * 100%), currentColor);
+        transform: scale(calc(1 + var(--heat) * 0.24));
+        filter: drop-shadow(0 0 calc(var(--heat) * 14px) rgba(255, 195, 70, calc(var(--heat) * 0.95)));
+        transition: transform 0.2s var(--ease), color 0.12s linear;
+      }
+      .mini.heating .material-symbols-rounded, .mini.burn .material-symbols-rounded {
+        font-variation-settings: "FILL" 1, "wght" 500;
+      }
+      .mini small { font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, #ffffff calc(var(--heat) * 100%), currentColor); }
+      .mini .ab-hint {
+        font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+        opacity: calc(0.55 + var(--heat) * 0.45);
+        color: color-mix(in srgb, #fff2c6 calc(var(--heat) * 100%), currentColor);
+      }
       .mini::before {
-        content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0;
-        background: radial-gradient(circle, #fff6c9 0, var(--amber) 30%, var(--red) 65%, transparent 72%);
+        content: ""; position: absolute; inset: -18%; z-index: 0; border-radius: inherit;
+        background: radial-gradient(ellipse 78% 88% at 50% 60%, #ffca63 0%, #ff761a 34%, #c91d1a 68%, #52060d 98%);
+        opacity: calc(var(--heat) * 0.96);
+        transform: scale(calc(0.45 + var(--heat) * 0.65));
+        pointer-events: none;
       }
-      .mini.burn::before { animation: burn 0.9s var(--ease); }
+      .mini::after {
+        content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; opacity: 0;
+        background: radial-gradient(circle, #ffffff 0%, #fff2b2 28%, var(--amber) 58%, transparent 78%);
+        pointer-events: none;
+      }
+      .mini.burn::after { animation: burn 0.8s var(--ease); }
 
       /* ---------- Sections ---------- */
       .section { padding: 42px 0; scroll-margin-top: 80px; }
@@ -351,8 +382,13 @@
         transform: rotate(90deg); opacity: 0;
       }
       [data-theme="night"] .flyby { color: #8fa6b8; }
-      .flyby.go { animation: flyby 1.7s cubic-bezier(0.55, 0, 0.3, 1) forwards; }
-      .flyby .flame { fill: url(#flame); animation: flicker 0.08s linear infinite alternate; transform-origin: 100px 264px; }
+      .flyby.go { animation: flyby 1.65s cubic-bezier(0.45, 0, 0.25, 1) forwards; }
+      .flyby .flame {
+        fill: url(#flame);
+        filter: drop-shadow(0 0 10px rgba(255, 155, 45, 0.95));
+        animation: flicker 0.07s linear infinite alternate;
+        transform-origin: 100px 264px;
+      }
 
       .mobile-nav { display: none; }
 
@@ -398,6 +434,8 @@
         .mini > div { display: flex; align-items: center; gap: 6px; }
         .mini .material-symbols-rounded { font-size: 24px; }
         .mini small { font-size: 0.7rem; }
+        .mini .ab-hint { display: none; }
+        .mini.heating .ab-hint, .mini.burn .ab-hint { display: inline; font-size: 0.62rem; }
         .social:nth-child(n) { grid-column: span 12; min-height: 140px; border-radius: 28px; }
         .specs { grid-template-columns: 1fr; }
         .panel { border-radius: 34px; padding: 26px 20px; }
@@ -554,10 +592,11 @@
               <time class="clock mono" id="clock">--<span class="colon">:</span>--</time>
               <div class="clock-meta mono"><span>Yekaterinburg</span><br /><span id="utc">UTC+5</span></div>
             </div>
-            <button class="mini dark-card reveal" id="ab-widget" type="button" aria-label="Afterburner">
+            <button class="mini dark-card reveal" id="ab-widget" type="button" aria-label="Hold to ignite Su-34 afterburner">
               <div>
                 <span class="material-symbols-rounded">local_fire_department</span>
-                <small class="mono">Burner</small>
+                <small class="mono" id="ab-label">Burner</small>
+                <span class="ab-hint mono" id="ab-hint">Hold</span>
               </div>
             </button>
           </div>
@@ -757,13 +796,129 @@
         applyTheme();
       });
 
-      // Afterburner: light up the button and send a Su-34 across the screen.
+      // Afterburner: hold to spool up & heat the button; at 100% ignite and launch the Su-34.
       const ab = document.getElementById("ab-widget");
+      const abLabel = document.getElementById("ab-label");
+      const abHint = document.getElementById("ab-hint");
       const flyby = document.getElementById("flyby");
-      ab.addEventListener("click", () => {
-        ab.classList.remove("burn"); void ab.offsetWidth; ab.classList.add("burn");
-        flyby.classList.remove("go"); void flyby.offsetWidth; flyby.classList.add("go");
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const HEAT_MS = 1150;
+      const COOL_MS = 650;
+      let heat = 0;
+      let holding = false;
+      let armed = true;
+      let launched = false;
+      let rafId = 0;
+      let lastTs = 0;
+
+      function paintHeat() {
+        ab.style.setProperty("--heat", heat.toFixed(3));
+        const spooling = holding && armed;
+        if (spooling && heat > 0.15 && !reduceMotion.matches) {
+          const amp = heat * heat * 2.8;
+          ab.style.setProperty("--jx", `${((Math.random() - 0.5) * 2 * amp).toFixed(2)}px`);
+          ab.style.setProperty("--jy", `${((Math.random() - 0.5) * 2 * amp).toFixed(2)}px`);
+        } else {
+          ab.style.setProperty("--jx", "0px");
+          ab.style.setProperty("--jy", "0px");
+        }
+        if (launched && heat > 0.35) {
+          abLabel.textContent = "Afterburner";
+          abHint.textContent = "MAX AB!";
+        } else if (heat > 0.02) {
+          const pct = Math.min(100, Math.round(heat * 100));
+          const temp = Math.round(280 + heat * 720);
+          abLabel.textContent = spooling ? "Spooling" : "Cooling";
+          abHint.textContent = `${pct}% · ${temp}°C`;
+        } else {
+          abLabel.textContent = "Burner";
+          abHint.textContent = "Hold";
+        }
+      }
+
+      function ignite() {
+        armed = false;
+        launched = true;
+        ab.classList.remove("heating");
+        ab.classList.remove("burn");
+        void ab.offsetWidth;
+        ab.classList.add("burn");
+        flyby.classList.remove("go");
+        void flyby.offsetWidth;
+        flyby.classList.add("go");
+        if (navigator.vibrate) navigator.vibrate([25, 20, 75]);
+      }
+
+      function stepHeat(ts) {
+        const dt = lastTs ? Math.min(64, ts - lastTs) : 16;
+        lastTs = ts;
+        if (holding && armed) {
+          heat = Math.min(1, heat + dt / HEAT_MS);
+          if (heat >= 1) ignite();
+        } else {
+          const coolRate = launched ? COOL_MS * 1.4 : COOL_MS;
+          heat = Math.max(0, heat - dt / coolRate);
+          if (heat === 0) {
+            launched = false;
+            ab.classList.remove("burn");
+          }
+        }
+        paintHeat();
+        if ((holding && armed) || heat > 0) {
+          rafId = requestAnimationFrame(stepHeat);
+        } else {
+          rafId = 0;
+          lastTs = 0;
+          ab.classList.remove("heating");
+        }
+      }
+
+      function startHold() {
+        if (holding) return;
+        holding = true;
+        if (armed) {
+          launched = false;
+          ab.classList.add("heating");
+          if (!rafId) {
+            lastTs = 0;
+            rafId = requestAnimationFrame(stepHeat);
+          }
+        }
+      }
+
+      function stopHold() {
+        holding = false;
+        armed = true;
+        ab.classList.remove("heating");
+        if (!rafId && heat > 0) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(stepHeat);
+        }
+      }
+
+      ab.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (ab.setPointerCapture) {
+          try { ab.setPointerCapture(e.pointerId); } catch {}
+        }
+        startHold();
       });
+      ab.addEventListener("pointerup", stopHold);
+      ab.addEventListener("pointercancel", stopHold);
+      ab.addEventListener("lostpointercapture", stopHold);
+      ab.addEventListener("contextmenu", (e) => e.preventDefault());
+      ab.addEventListener("keydown", (e) => {
+        if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+          e.preventDefault();
+          startHold();
+        }
+      });
+      ab.addEventListener("keyup", (e) => {
+        if (e.key === " " || e.key === "Enter") stopHold();
+      });
+      ab.addEventListener("blur", stopHold);
+      flyby.addEventListener("animationend", () => flyby.classList.remove("go"));
 
       // Yekaterinburg clock.
       const clock = document.getElementById("clock");
