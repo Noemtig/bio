@@ -330,14 +330,14 @@
 
       /* ---------- Panels ---------- */
       .panels { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; }
-      .panel { position: relative; overflow: hidden; border-radius: 46px; padding: clamp(24px, 4vw, 42px); }
+      .panel { position: relative; overflow: hidden; border-radius: 46px; padding: clamp(24px, 4vw, 42px); display: flex; flex-direction: column; }
       .panel.light { background: var(--card); color: var(--card-on); }
-      .panel-head { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; gap: 12px; }
+      .panel-head { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 12px; }
       .panel-head h3 { margin: 0; font-size: 1.5rem; letter-spacing: 0.04em; }
       .panel-head .tag { font-size: 0.76rem; letter-spacing: 0.14em; color: var(--hud); }
       .panel.light .panel-head .tag { color: var(--accent); }
       .panel-jet { position: absolute; right: 4%; top: 50%; width: 240px; max-height: 82%; transform: translateY(-50%) rotate(-12deg); color: var(--dark-on); opacity: 0.06; pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.55s var(--expressive); }
-      .specs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; }
+      .specs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; flex: 1; }
       .specs.swap { animation: specIn 0.28s var(--expressive); }
       .spec {
         min-height: 86px; padding: 14px 16px; border-radius: 18px; background: var(--dark-2);
@@ -346,20 +346,22 @@
       .spec .material-symbols-rounded { color: var(--hud); }
       .label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.72; }
       .value { display: block; margin-top: 4px; font-size: 1.05rem; font-weight: 600; }
-      .hangar { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .hangar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
       .plane {
         width: 100%; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer;
-        display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px;
-        padding: 12px 14px; border-radius: 18px; background: var(--card-2);
+        display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 11px;
+        padding: 9px 13px; border-radius: 16px; background: var(--card-2);
         outline: 2px solid transparent;
         transition: transform 0.5s var(--expressive), outline-color 0.25s var(--ease), background-color 0.25s var(--ease);
       }
       .plane:hover { transform: translateX(4px); }
       .plane:active { transform: scale(0.985); }
       .plane:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-      .plane svg { width: 44px; height: 44px; justify-self: center; color: var(--card-on); }
+      .plane svg { width: 42px; height: 38px; justify-self: center; color: var(--card-on); }
+      .plane .value { margin-top: 0; font-size: 0.98rem; line-height: 1.2; }
+      .plane .label { font-size: 0.68rem; }
       .plane.active { outline-color: var(--red); }
-      .plane .rank { font-size: 0.8rem; opacity: 0.6; transition: color 0.25s var(--ease), opacity 0.25s var(--ease); }
+      .plane .rank { font-size: 0.78rem; opacity: 0.6; transition: color 0.25s var(--ease), opacity 0.25s var(--ease); }
       .plane.active .rank { color: var(--red); opacity: 1; }
       .plane.fav:not(.active) .rank { color: var(--red); opacity: 0.72; }
 
@@ -514,6 +516,34 @@
             <rect x="138" y="222" width="4" height="66" rx="2" />
           </g>
         </symbol>
+
+        <!-- Su-27 Flanker: classic pitot nose, smooth LERX, slim wingtip rails, long slender central tail sting -->
+        <symbol id="su27" viewBox="0 0 200 300">
+          <path fill="currentColor" d="M100 6 L99 18 C95.5 28 92.5 46 91 65 C88.5 78 81.5 90 76.5 108 C74.5 114 73 118 72 122 L12.5 177 L12.5 173 L10.5 173 L10.5 196 L13 196 L13 194 L68.5 198 L69.5 213 L39 240 L39 253 L70 247.5 L72.5 258 L75.5 270 L86.5 270 L89 257 L95 257 L96.5 288 C97.5 291 98.8 292 100 292 C101.2 292 102.5 291 103.5 288 L105 257 L111 257 L113.5 270 L124.5 270 L127.5 258 L130 247.5 L161 253 L161 240 L130.5 213 L131.5 198 L187 194 L187 196 L189.5 196 L189.5 173 L187.5 173 L187.5 177 L128 122 C127 118 125.5 114 123.5 108 C118.5 90 111.5 78 109 65 C107.5 46 104.5 28 101 18 L100 6 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <rect x="71.5" y="205" width="3.5" height="46" rx="1.75" />
+            <rect x="125" y="205" width="3.5" height="46" rx="1.75" />
+            <ellipse cx="100" cy="62" rx="5.2" ry="17" />
+          </g>
+        </symbol>
+
+        <!-- Su-25 Frogfoot: wide 20°-swept attack wings, cigar wingtip speedbrakes, side mid-fuselage nacelles, single fin -->
+        <symbol id="su25" viewBox="0 0 260 300">
+          <path fill="currentColor" d="M130 18 C124.5 22 120.5 36 119 58 L118 84 C112 87 108 93 107.5 104 L107 115 L13 149 L13 142 C10.5 140 8 143 8 148 L8 174 C8 178 10.5 180 13 178 L13 171 L106.5 165 L107 179 L109.5 187 L117 187 L118.5 179 L121.5 244 L86 260 L86 272 L123 268 L126 279 C127.5 282 128.8 282 130 282 C131.2 282 132.5 282 134 279 L137 268 L174 272 L174 260 L138.5 244 L141.5 179 L143 187 L150.5 187 L153 179 L153.5 165 L247 171 L247 178 C249.5 180 252 178 252 174 L252 148 C252 143 249.5 140 247 142 L247 149 L153 115 L152.5 104 C152 93 148 87 142 84 L141 58 C139.5 36 135.5 22 130 18 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <ellipse cx="130" cy="64" rx="6" ry="14" />
+            <rect x="128" y="218" width="4" height="58" rx="2" />
+          </g>
+        </symbol>
+
+        <!-- Su-39 (Su-25TM): Shkval optical nose, dorsal avionics hump, anti-tank pylons, ECM wingtip pods -->
+        <symbol id="su39" viewBox="0 0 260 300">
+          <path fill="currentColor" d="M130 14 C124.5 15 120.5 26 118.5 48 L116.5 82 C110.5 85 107 92 106.5 103 L106 114 L78 124 L77 119 L74 119 L73 126 L45 136.5 L44 132 L41.5 132 L40.5 138 L13 148.5 L13 139 C10 137 7 140 7 146 L7 176 C7 181 10 183 13 180 L13 171 L105.5 165 L106.5 180 L109 188 L117 188 L118.5 180 L121 243 L85 259 L85 272 L122.5 268 L125.5 281 C127 284 128.5 284 130 284 C131.5 284 133 284 134.5 281 L137.5 268 L175 272 L175 259 L139 243 L141.5 180 L143 188 L151 188 L153.5 180 L154.5 165 L247 171 L247 180 C250 183 253 181 253 176 L253 146 C253 140 250 137 247 139 L247 148.5 L219.5 138 L218.5 132 L216 132 L215 136.5 L187 126 L186 119 L183 119 L182 124 L154 114 L153.5 103 C153 92 149.5 85 143.5 82 L141.5 48 C139.5 26 135.5 15 130 14 Z" />
+          <g fill="rgba(0,0,0,.28)">
+            <path d="M130 48 C134.5 48 136.5 56 136.5 68 L135 128 C134 134 132 136 130 136 C128 136 126 134 125 128 L123.5 68 C123.5 56 125.5 48 130 48 Z" />
+            <rect x="128" y="216" width="4" height="62" rx="2" />
+          </g>
+        </symbol>
       </defs>
     </svg>
 
@@ -611,10 +641,10 @@
         <div class="ticker mono" aria-hidden="true">
           <div class="ticker-track">
             <div class="ticker-group">
-              <span>Su-34 Fullback</span><span>Su-35S</span><span>Su-57</span><span>MiG-31</span><span>Tu-160</span><span>Su-27</span><span>Mach 1.8</span><span>Yekaterinburg</span>
+              <span>Su-34 Fullback</span><span>Su-35S</span><span>Su-57</span><span>MiG-31</span><span>Tu-160</span><span>Su-27</span><span>Su-25</span><span>Su-39</span><span>Mach 1.8</span><span>Yekaterinburg</span>
             </div>
             <div class="ticker-group">
-              <span>Su-34 Fullback</span><span>Su-35S</span><span>Su-57</span><span>MiG-31</span><span>Tu-160</span><span>Su-27</span><span>Mach 1.8</span><span>Yekaterinburg</span>
+              <span>Su-34 Fullback</span><span>Su-35S</span><span>Su-57</span><span>MiG-31</span><span>Tu-160</span><span>Su-27</span><span>Su-25</span><span>Su-39</span><span>Mach 1.8</span><span>Yekaterinburg</span>
             </div>
           </div>
         </div>
@@ -668,7 +698,7 @@
         <article class="panel light reveal" id="hangar">
           <div class="panel-head">
             <h3 class="stencil">Hangar</h3>
-            <span class="tag mono">Top 5 · Specs</span>
+            <span class="tag mono">Top 8 · Specs</span>
           </div>
           <ul class="hangar">
             <li><button type="button" class="plane fav active" data-plane="su34" aria-pressed="true"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-34</span><span class="label mono">Fullback</span></span><span class="rank mono">#1 ★</span></button></li>
@@ -676,6 +706,9 @@
             <li><button type="button" class="plane" data-plane="su57" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su57" /></svg><span><span class="value">Su-57</span><span class="label mono">Felon</span></span><span class="rank mono">#3</span></button></li>
             <li><button type="button" class="plane" data-plane="mig31" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#mig31" /></svg><span><span class="value">MiG-31</span><span class="label mono">Foxhound</span></span><span class="rank mono">#4</span></button></li>
             <li><button type="button" class="plane" data-plane="tu160" aria-pressed="false"><svg viewBox="0 0 280 300" aria-hidden="true"><use href="#tu160" /></svg><span><span class="value">Tu-160</span><span class="label mono">White Swan</span></span><span class="rank mono">#5</span></button></li>
+            <li><button type="button" class="plane" data-plane="su27" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su27" /></svg><span><span class="value">Su-27</span><span class="label mono">Flanker</span></span><span class="rank mono">#6</span></button></li>
+            <li><button type="button" class="plane" data-plane="su25" aria-pressed="false"><svg viewBox="0 0 260 300" aria-hidden="true"><use href="#su25" /></svg><span><span class="value">Su-25</span><span class="label mono">Frogfoot</span></span><span class="rank mono">#7</span></button></li>
+            <li><button type="button" class="plane" data-plane="su39" aria-pressed="false"><svg viewBox="0 0 260 300" aria-hidden="true"><use href="#su39" /></svg><span><span class="value">Su-39</span><span class="label mono">Frogfoot-C</span></span><span class="rank mono">#8</span></button></li>
           </ul>
         </article>
       </section>
@@ -696,41 +729,75 @@
     </nav>
 
     <svg class="flyby" id="flyby" viewBox="0 0 200 330" aria-hidden="true">
-      <path class="flame" d="M75 264 L85 264 L80 326 Z M115 264 L125 264 L120 326 Z" />
-      <use href="#su34" width="200" height="300" />
+      <path class="flame" id="flyby-flame" d="M75 264 L85 264 L80 326 Z M115 264 L125 264 L120 326 Z" />
+      <use id="flyby-jet" href="#su34" width="200" height="300" />
     </svg>
 
     <script>
       const planes = {
         su34: {
-          viewBox: "0 0 200 300", nickIcon: "pets", flight: "13.04.1990",
+          short: "SU-34", viewBox: "0 0 200 300", nickIcon: "pets", flight: "13.04.1990",
           title: "Su-34 // Fullback", crew: "2, side by side", speed: "1,900 km/h · Mach 1.8",
           range: "4,000 km", ceiling: "17,000 m", engines: "2 × AL-31F-M1",
           mtow: "45,100 kg", nick: "“Duckling” (Утёнок)",
+          flyViewBox: "0 0 200 330", flyWidth: "220px", useW: 200,
+          flame: "M75 264 L85 264 L80 326 Z M115 264 L125 264 L120 326 Z", flameOrigin: "100px 264px",
         },
         su35s: {
-          viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "19.02.2008",
+          short: "SU-35S", viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "19.02.2008",
           title: "Su-35S // Flanker-E", crew: "1 pilot", speed: "2,400 km/h · Mach 2.25",
           range: "4,500 km", ceiling: "18,000 m", engines: "2 × AL-41F1S",
           mtow: "34,500 kg", nick: "“Super Flanker”",
+          flyViewBox: "0 0 200 334", flyWidth: "220px", useW: 200,
+          flame: "M75.5 272 L86 272 L80.75 332 Z M114 272 L124.5 272 L119.25 332 Z", flameOrigin: "100px 272px",
         },
         su57: {
-          viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "29.01.2010",
+          short: "SU-57", viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "29.01.2010",
           title: "Su-57 // Felon", crew: "1 pilot", speed: "2,135 km/h · Mach 2.0",
           range: "3,500 km", ceiling: "20,000 m", engines: "2 × AL-41F1",
           mtow: "35,480 kg", nick: "Felon (PAK FA)",
+          flyViewBox: "0 0 200 334", flyWidth: "220px", useW: 200,
+          flame: "M70.5 271 L82 271 L76.25 331 Z M118 271 L129.5 271 L123.75 331 Z", flameOrigin: "100px 271px",
         },
         mig31: {
-          viewBox: "0 0 200 300", nickIcon: "pets", flight: "16.09.1975",
+          short: "MIG-31", viewBox: "0 0 200 300", nickIcon: "pets", flight: "16.09.1975",
           title: "MiG-31 // Foxhound", crew: "2, tandem", speed: "3,000 km/h · Mach 2.83",
           range: "3,300 km", ceiling: "20,600 m", engines: "2 × D-30F6",
           mtow: "46,200 kg", nick: "“Foxhound”",
+          flyViewBox: "0 0 200 350", flyWidth: "220px", useW: 200,
+          flame: "M81 288 L96 288 L88.5 348 Z M104 288 L119 288 L111.5 348 Z", flameOrigin: "100px 288px",
         },
         tu160: {
-          viewBox: "0 0 280 300", nickIcon: "pets", flight: "18.12.1981",
+          short: "TU-160", viewBox: "0 0 280 300", nickIcon: "pets", flight: "18.12.1981",
           title: "Tu-160 // White Swan", crew: "4 crew", speed: "2,200 km/h · Mach 2.05",
           range: "13,950 km", ceiling: "16,000 m", engines: "4 × NK-32",
           mtow: "275,000 kg", nick: "“White Swan” (Blackjack)",
+          flyViewBox: "0 0 280 310", flyWidth: "280px", useW: 280,
+          flame: "M108.5 189 L114.5 189 L111.5 234 Z M115.5 189 L121.5 189 L118.5 234 Z M158.5 189 L164.5 189 L161.5 234 Z M165.5 189 L171.5 189 L168.5 234 Z", flameOrigin: "140px 189px",
+        },
+        su27: {
+          short: "SU-27", viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "20.05.1977",
+          title: "Su-27 // Flanker", crew: "1 pilot", speed: "2,500 km/h · Mach 2.35",
+          range: "3,530 km", ceiling: "18,500 m", engines: "2 × AL-31F",
+          mtow: "30,450 kg", nick: "“Flanker” (Журавлик)",
+          flyViewBox: "0 0 200 332", flyWidth: "220px", useW: 200,
+          flame: "M76 269 L86 269 L81 330 Z M114 269 L124 269 L119 330 Z", flameOrigin: "100px 269px",
+        },
+        su25: {
+          short: "SU-25", viewBox: "0 0 260 300", nickIcon: "pets", flight: "22.02.1975",
+          title: "Su-25 // Frogfoot", crew: "1 pilot", speed: "975 km/h · Mach 0.79",
+          range: "1,950 km", ceiling: "7,000 m", engines: "2 × R-95Sh",
+          mtow: "17,600 kg", nick: "“Rook” (Грач)",
+          flyViewBox: "0 0 260 300", flyWidth: "235px", useW: 260,
+          flame: "M109.5 186 L117 186 L113.25 224 Z M143 186 L150.5 186 L146.75 224 Z", flameOrigin: "130px 186px",
+        },
+        su39: {
+          short: "SU-39", viewBox: "0 0 260 300", nickIcon: "military_tech", flight: "15.08.1995",
+          title: "Su-39 // Frogfoot-C", crew: "1 pilot", speed: "950 km/h · Mach 0.77",
+          range: "2,500 km", ceiling: "10,000 m", engines: "2 × R-195",
+          mtow: "20,500 kg", nick: "Su-25TM · Tank Buster",
+          flyViewBox: "0 0 260 300", flyWidth: "235px", useW: 260,
+          flame: "M109 187 L117 187 L113 226 Z M143 187 L151 187 L147 226 Z", flameOrigin: "130px 187px",
         },
       };
 
@@ -796,12 +863,32 @@
         applyTheme();
       });
 
-      // Afterburner: hold to spool up & heat the button; at 100% ignite and launch the Su-34.
+      // Afterburner: hold to spool up & heat the button; at 100% scramble a different Hangar aircraft.
       const ab = document.getElementById("ab-widget");
       const abLabel = document.getElementById("ab-label");
       const abHint = document.getElementById("ab-hint");
       const flyby = document.getElementById("flyby");
+      const flybyJet = document.getElementById("flyby-jet");
+      const flybyFlame = document.getElementById("flyby-flame");
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const planeIds = Object.keys(planes);
+      let flyQueue = [];
+      let lastFlown = "";
+      function pickFlybyPlane() {
+        if (!flyQueue.length) {
+          flyQueue = [...planeIds];
+          for (let i = flyQueue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [flyQueue[i], flyQueue[j]] = [flyQueue[j], flyQueue[i]];
+          }
+          if (flyQueue[0] === lastFlown && flyQueue.length > 1) {
+            [flyQueue[0], flyQueue[flyQueue.length - 1]] = [flyQueue[flyQueue.length - 1], flyQueue[0]];
+          }
+        }
+        lastFlown = flyQueue.shift();
+        return lastFlown;
+      }
 
       const HEAT_MS = 1150;
       const COOL_MS = 650;
@@ -809,6 +896,7 @@
       let holding = false;
       let armed = true;
       let launched = false;
+      let launchedTag = "SU-34";
       let rafId = 0;
       let lastTs = 0;
 
@@ -825,7 +913,7 @@
         }
         if (launched && heat > 0.35) {
           abLabel.textContent = "Afterburner";
-          abHint.textContent = "MAX AB!";
+          abHint.textContent = `MAX AB · ${launchedTag}`;
         } else if (heat > 0.02) {
           const pct = Math.min(100, Math.round(heat * 100));
           const temp = Math.round(280 + heat * 720);
@@ -840,6 +928,15 @@
       function ignite() {
         armed = false;
         launched = true;
+        const id = pickFlybyPlane();
+        const p = planes[id];
+        launchedTag = p.short;
+        flyby.setAttribute("viewBox", p.flyViewBox);
+        flyby.style.width = p.flyWidth;
+        flybyJet.setAttribute("href", `#${id}`);
+        flybyJet.setAttribute("width", String(p.useW));
+        flybyFlame.setAttribute("d", p.flame);
+        flybyFlame.style.transformOrigin = p.flameOrigin;
         ab.classList.remove("heating");
         ab.classList.remove("burn");
         void ab.offsetWidth;
