@@ -245,18 +245,17 @@
       .clock { font-size: clamp(2.4rem, 4.2vw, 3.4rem); line-height: 1; white-space: nowrap; color: var(--hud); text-shadow: 0 0 18px rgba(125, 255, 176, 0.45); }
       .clock .colon { animation: blink 1s steps(2) infinite; }
       .clock-meta { text-align: center; font-size: 0.74rem; line-height: 1.35; text-transform: uppercase; letter-spacing: 0.1em; }
-      .mini-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .mini {
-        position: relative; overflow: hidden; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%;
+        position: relative; overflow: hidden; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 999px;
         display: grid; place-items: center; font: inherit; cursor: pointer;
         transition: transform 0.55s var(--expressive), background-color var(--speed) linear;
       }
       .mini:hover { transform: translateY(-2px); }
-      .mini:active { transform: scale(0.93); }
-      .mini > div { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; }
-      .mini .material-symbols-rounded { font-size: 30px; transition: transform 0.6s var(--expressive); }
+      .mini:active { transform: scale(0.95); }
+      .mini > div { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; }
+      .mini .material-symbols-rounded { font-size: 34px; transition: transform 0.6s var(--expressive); }
       .mini:hover .material-symbols-rounded { transform: scale(1.1); }
-      .mini small { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .mini small { font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; }
       .mini::before {
         content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0;
         background: radial-gradient(circle, #fff6c9 0, var(--amber) 30%, var(--red) 65%, transparent 72%);
@@ -391,13 +390,14 @@
         .hero-bottom { display: grid; grid-template-columns: 1fr 1fr; }
         .pill-link { padding: 0 12px; font-size: 0.85rem; }
         .hero-side { gap: 10px; }
-        .utility-stack, .mini-row { gap: 10px; }
+        .utility-stack { gap: 10px; }
         .profile-widget { border-radius: 34px; }
         .profile-badge { left: 10px; right: 10px; bottom: 10px; padding: 9px 12px; font-size: 0.56rem; }
         .clock { font-size: clamp(1.7rem, 8.5vw, 2.2rem); }
         .clock-meta { font-size: 0.56rem; }
+        .mini > div { display: flex; align-items: center; gap: 6px; }
         .mini .material-symbols-rounded { font-size: 24px; }
-        .mini small { font-size: 0.62rem; }
+        .mini small { font-size: 0.7rem; }
         .social:nth-child(n) { grid-column: span 12; min-height: 140px; border-radius: 28px; }
         .specs { grid-template-columns: 1fr; }
         .panel { border-radius: 34px; padding: 26px 20px; }
@@ -487,10 +487,10 @@
           noem<span class="brand-led" aria-hidden="true"></span>
         </a>
         <nav class="nav" aria-label="Primary">
-          <a href="#about" data-i18n="about">About</a>
-          <a href="#links" data-i18n="links">Links</a>
-          <a href="#fullback" data-i18n="fullback">Su-34</a>
-          <a href="#hangar" data-i18n="hangar">Hangar</a>
+          <a href="#about">About</a>
+          <a href="#links">Links</a>
+          <a href="#fullback">Su-34</a>
+          <a href="#hangar">Hangar</a>
         </nav>
         <button class="round-action theme-toggle" id="theme-toggle" type="button" aria-label="Day mode">
           <span class="material-symbols-rounded" id="theme-icon">light_mode</span>
@@ -521,13 +521,13 @@
           <svg class="hero-jet" viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg>
 
           <div class="hero-meta mono">
-            <span data-i18n="bioYear">Bio / 2026</span>
-            <span data-i18n="role">Military aviation enthusiast</span>
+            <span>Bio / 2026</span>
+            <span>Military aviation enthusiast</span>
           </div>
           <div class="hero-copy">
-            <p class="kicker" data-i18n="hello">Callsign confirmed</p>
+            <p class="kicker">Callsign confirmed</p>
             <h1 class="stencil">NOEM<span class="board-no">34</span></h1>
-            <p class="hero-lead" data-i18n-html="lead">
+            <p class="hero-lead">
               Military aviation enthusiast from <b>Russia</b>. I live for the roar of twin
               afterburners, read spec sheets like novels and can spot a <b>Su-34 Fullback</b> by
               its platypus nose from a mile away.
@@ -535,7 +535,7 @@
           </div>
           <div class="hero-bottom">
             <a class="pill-link" href="https://t.me/customcores" target="_blank" rel="noreferrer">
-              <span class="material-symbols-rounded">send</span><span data-i18n="message">Message me</span>
+              <span class="material-symbols-rounded">send</span><span>Message me</span>
             </a>
             <a class="pill-link ghost" href="https://github.com/Noemtig" target="_blank" rel="noreferrer">
               <span class="material-symbols-rounded">code</span>GitHub
@@ -546,36 +546,28 @@
         <aside class="hero-side">
           <div class="profile-widget reveal">
             <img src="avatar.jpg" alt="noem avatar — a very curious goose" />
-            <div class="profile-badge mono"><span data-i18n="pilot">Pilot</span><span data-i18n="duckling">«Утёнок»</span></div>
+            <div class="profile-badge mono"><span>Pilot</span><span>«Duckling»</span></div>
           </div>
           <div class="utility-stack">
             <div class="clock-widget dark-card reveal">
               <div class="radar" aria-hidden="true"></div>
               <time class="clock mono" id="clock">--<span class="colon">:</span>--</time>
-              <div class="clock-meta mono"><span data-i18n="city">Yekaterinburg</span><br /><span id="utc">UTC+5</span></div>
+              <div class="clock-meta mono"><span>Yekaterinburg</span><br /><span id="utc">UTC+5</span></div>
             </div>
-            <div class="mini-row">
-              <button class="mini dark-card reveal" id="ab-widget" type="button" aria-label="Afterburner">
-                <div>
-                  <span class="material-symbols-rounded">local_fire_department</span>
-                  <small class="mono" data-i18n="burner">Burner</small>
-                </div>
-              </button>
-              <button class="mini dark-card reveal" id="language-widget" type="button" aria-label="Switch language">
-                <div>
-                  <span class="material-symbols-rounded">translate</span>
-                  <small class="mono" id="language-label">EN</small>
-                </div>
-              </button>
-            </div>
+            <button class="mini dark-card reveal" id="ab-widget" type="button" aria-label="Afterburner">
+              <div>
+                <span class="material-symbols-rounded">local_fire_department</span>
+                <small class="mono">Burner</small>
+              </div>
+            </button>
           </div>
         </aside>
       </section>
 
       <section class="section reveal" id="links">
         <div class="section-head">
-          <h2 class="stencil" data-i18n-html="findOnline">Find me<br />online</h2>
-          <span class="section-index mono" data-i18n="linksIndex">01 / Links</span>
+          <h2 class="stencil">Find me<br />online</h2>
+          <span class="section-index mono">01 / Links</span>
         </div>
         <div class="ticker mono" aria-hidden="true">
           <div class="ticker-track">
@@ -620,48 +612,48 @@
           <svg class="panel-jet" id="specs-jet" viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg>
           <div class="panel-head">
             <h3 class="stencil" id="specs-title">Su-34 // Fullback</h3>
-            <span class="tag mono" data-i18n="specsTag">Spec sheet</span>
+            <span class="tag mono">Spec sheet</span>
           </div>
           <ul class="specs" id="specs-list">
-            <li class="spec"><span class="material-symbols-rounded">group</span><span><span class="label mono" data-i18n="crew">Crew</span><span class="value" id="spec-crew">2, side by side</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">speed</span><span><span class="label mono" data-i18n="maxSpeed">Max speed</span><span class="value" id="spec-speed">1,900 km/h · Mach 1.8</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">route</span><span><span class="label mono" data-i18n="range">Ferry range</span><span class="value" id="spec-range">4,000 km</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">height</span><span><span class="label mono" data-i18n="ceiling">Service ceiling</span><span class="value" id="spec-ceiling">17,000 m</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">mode_fan</span><span><span class="label mono" data-i18n="engines">Engines</span><span class="value" id="spec-engines">2 × AL-31F-M1</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">flight_takeoff</span><span><span class="label mono" data-i18n="firstFlight">First flight</span><span class="value" id="spec-flight">13.04.1990</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">weight</span><span><span class="label mono" data-i18n="mtow">Max takeoff weight</span><span class="value" id="spec-mtow">45,100 kg</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded" id="spec-nick-icon">pets</span><span><span class="label mono" data-i18n="nickname">Nickname</span><span class="value" id="spec-nick">“Duckling” (Утёнок)</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">group</span><span><span class="label mono">Crew</span><span class="value" id="spec-crew">2, side by side</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">speed</span><span><span class="label mono">Max speed</span><span class="value" id="spec-speed">1,900 km/h · Mach 1.8</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">route</span><span><span class="label mono">Ferry range</span><span class="value" id="spec-range">4,000 km</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">height</span><span><span class="label mono">Service ceiling</span><span class="value" id="spec-ceiling">17,000 m</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">mode_fan</span><span><span class="label mono">Engines</span><span class="value" id="spec-engines">2 × AL-31F-M1</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">flight_takeoff</span><span><span class="label mono">First flight</span><span class="value" id="spec-flight">13.04.1990</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">weight</span><span><span class="label mono">Max takeoff weight</span><span class="value" id="spec-mtow">45,100 kg</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded" id="spec-nick-icon">pets</span><span><span class="label mono">Nickname</span><span class="value" id="spec-nick">“Duckling” (Утёнок)</span></span></li>
           </ul>
         </article>
 
         <article class="panel light reveal" id="hangar">
           <div class="panel-head">
-            <h3 class="stencil" data-i18n="hangarTitle">Hangar</h3>
-            <span class="tag mono" data-i18n="hangarTag">Top 5 · Specs</span>
+            <h3 class="stencil">Hangar</h3>
+            <span class="tag mono">Top 5 · Specs</span>
           </div>
           <ul class="hangar">
             <li><button type="button" class="plane fav active" data-plane="su34" aria-pressed="true"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-34</span><span class="label mono">Fullback</span></span><span class="rank mono">#1 ★</span></button></li>
             <li><button type="button" class="plane" data-plane="su35s" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su35s" /></svg><span><span class="value">Su-35S</span><span class="label mono">Flanker-E</span></span><span class="rank mono">#2</span></button></li>
             <li><button type="button" class="plane" data-plane="su57" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su57" /></svg><span><span class="value">Su-57</span><span class="label mono">Felon</span></span><span class="rank mono">#3</span></button></li>
             <li><button type="button" class="plane" data-plane="mig31" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#mig31" /></svg><span><span class="value">MiG-31</span><span class="label mono">Foxhound</span></span><span class="rank mono">#4</span></button></li>
-            <li><button type="button" class="plane" data-plane="tu160" aria-pressed="false"><svg viewBox="0 0 280 300" aria-hidden="true"><use href="#tu160" /></svg><span><span class="value">Tu-160</span><span class="label mono" data-i18n="swan">White Swan</span></span><span class="rank mono">#5</span></button></li>
+            <li><button type="button" class="plane" data-plane="tu160" aria-pressed="false"><svg viewBox="0 0 280 300" aria-hidden="true"><use href="#tu160" /></svg><span><span class="value">Tu-160</span><span class="label mono">White Swan</span></span><span class="rank mono">#5</span></button></li>
           </ul>
         </article>
       </section>
 
       <footer class="mono">
         <span>© 2026 NOEM</span>
-        <span data-i18n="footer">Cleared for takeoff · Yekaterinburg</span>
+        <span>Cleared for takeoff · Yekaterinburg</span>
       </footer>
     </main>
 
     <p class="made-with-love mono">made with love <span aria-hidden="true">♥</span></p>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a href="#about"><span class="material-symbols-rounded">person</span><span data-i18n="about">About</span></a>
-      <a href="#links"><span class="material-symbols-rounded">link</span><span data-i18n="links">Links</span></a>
-      <a href="#fullback"><span class="material-symbols-rounded">flight</span><span data-i18n="fullback">Su-34</span></a>
-      <a href="#hangar"><span class="material-symbols-rounded">warehouse</span><span data-i18n="hangar">Hangar</span></a>
+      <a href="#about"><span class="material-symbols-rounded">person</span><span>About</span></a>
+      <a href="#links"><span class="material-symbols-rounded">link</span><span>Links</span></a>
+      <a href="#fullback"><span class="material-symbols-rounded">flight</span><span>Su-34</span></a>
+      <a href="#hangar"><span class="material-symbols-rounded">warehouse</span><span>Hangar</span></a>
     </nav>
 
     <svg class="flyby" id="flyby" viewBox="0 0 200 330" aria-hidden="true">
@@ -670,103 +662,40 @@
     </svg>
 
     <script>
-      const copy = {
-        en: {
-          about: "About", links: "Links", fullback: "Su-34", hangar: "Hangar",
-          bioYear: "Bio / 2026", role: "Military aviation enthusiast", hello: "Callsign confirmed",
-          lead: 'Military aviation enthusiast from <b>Russia</b>. I live for the roar of twin afterburners, read spec sheets like novels and can spot a <b>Su-34 Fullback</b> by its platypus nose from a mile away.',
-          message: "Message me", pilot: "Pilot", duckling: "«Duckling»", city: "Yekaterinburg", burner: "Burner",
-          findOnline: "Find me<br />online", linksIndex: "01 / Links",
-          specsTag: "Spec sheet", crew: "Crew", maxSpeed: "Max speed", range: "Ferry range",
-          ceiling: "Service ceiling", engines: "Engines", firstFlight: "First flight",
-          mtow: "Max takeoff weight", nickname: "Nickname",
-          hangarTitle: "Hangar", hangarTag: "Top 5 · Specs", swan: "White Swan",
-          footer: "Cleared for takeoff · Yekaterinburg", day: "Day mode", night: "Night mode",
-        },
-        ru: {
-          about: "Главная", links: "Ссылки", fullback: "Су-34", hangar: "Ангар",
-          bioYear: "Bio / 2026", role: "Фанат военной авиации", hello: "Позывной подтверждён",
-          lead: 'Фанат военной авиации из <b>России</b>. Обожаю рёв двух форсажей, читаю ТТХ как романы и узнаю <b>Су-34</b> по его утиному носу за километр.',
-          message: "Написать", pilot: "Пилот", duckling: "«Утёнок»", city: "Екатеринбург", burner: "Форсаж",
-          findOnline: "Где меня<br />найти", linksIndex: "01 / Соцсети",
-          specsTag: "ТТХ", crew: "Экипаж", maxSpeed: "Макс. скорость", range: "Перегоночная дальность",
-          ceiling: "Практический потолок", engines: "Двигатели", firstFlight: "Первый полёт",
-          mtow: "Макс. взлётная масса", nickname: "Прозвище",
-          hangarTitle: "Ангар", hangarTag: "Топ 5 · ТТХ", swan: "Белый лебедь",
-          footer: "Взлёт разрешаю · Екатеринбург", day: "Дневной режим", night: "Ночной режим",
-        },
-      };
-
       const planes = {
         su34: {
           viewBox: "0 0 200 300", nickIcon: "pets", flight: "13.04.1990",
-          en: {
-            title: "Su-34 // Fullback", crew: "2, side by side", speed: "1,900 km/h · Mach 1.8",
-            range: "4,000 km", ceiling: "17,000 m", engines: "2 × AL-31F-M1",
-            mtow: "45,100 kg", nick: "“Duckling” (Утёнок)",
-          },
-          ru: {
-            title: "Су-34 // Утёнок", crew: "2, рядом", speed: "1900 км/ч · 1,8 М",
-            range: "4000 км", ceiling: "17 000 м", engines: "2 × АЛ-31Ф-М1",
-            mtow: "45 100 кг", nick: "«Утёнок» (Fullback)",
-          },
+          title: "Su-34 // Fullback", crew: "2, side by side", speed: "1,900 km/h · Mach 1.8",
+          range: "4,000 km", ceiling: "17,000 m", engines: "2 × AL-31F-M1",
+          mtow: "45,100 kg", nick: "“Duckling” (Утёнок)",
         },
         su35s: {
           viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "19.02.2008",
-          en: {
-            title: "Su-35S // Flanker-E", crew: "1 pilot", speed: "2,400 km/h · Mach 2.25",
-            range: "4,500 km", ceiling: "18,000 m", engines: "2 × AL-41F1S",
-            mtow: "34,500 kg", nick: "“Super Flanker”",
-          },
-          ru: {
-            title: "Су-35С // Flanker-E", crew: "1 пилот", speed: "2400 км/ч · 2,25 М",
-            range: "4500 км", ceiling: "18 000 м", engines: "2 × АЛ-41Ф1С",
-            mtow: "34 500 кг", nick: "«Супер-Фланкер»",
-          },
+          title: "Su-35S // Flanker-E", crew: "1 pilot", speed: "2,400 km/h · Mach 2.25",
+          range: "4,500 km", ceiling: "18,000 m", engines: "2 × AL-41F1S",
+          mtow: "34,500 kg", nick: "“Super Flanker”",
         },
         su57: {
           viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "29.01.2010",
-          en: {
-            title: "Su-57 // Felon", crew: "1 pilot", speed: "2,135 km/h · Mach 2.0",
-            range: "3,500 km", ceiling: "20,000 m", engines: "2 × AL-41F1",
-            mtow: "35,480 kg", nick: "Felon (PAK FA)",
-          },
-          ru: {
-            title: "Су-57 // Felon", crew: "1 пилот", speed: "2135 км/ч · 2,0 М",
-            range: "3500 км", ceiling: "20 000 м", engines: "2 × АЛ-41Ф1",
-            mtow: "35 480 кг", nick: "ПАК ФА (Т-50 / Felon)",
-          },
+          title: "Su-57 // Felon", crew: "1 pilot", speed: "2,135 km/h · Mach 2.0",
+          range: "3,500 km", ceiling: "20,000 m", engines: "2 × AL-41F1",
+          mtow: "35,480 kg", nick: "Felon (PAK FA)",
         },
         mig31: {
           viewBox: "0 0 200 300", nickIcon: "pets", flight: "16.09.1975",
-          en: {
-            title: "MiG-31 // Foxhound", crew: "2, tandem", speed: "3,000 km/h · Mach 2.83",
-            range: "3,300 km", ceiling: "20,600 m", engines: "2 × D-30F6",
-            mtow: "46,200 kg", nick: "“Foxhound”",
-          },
-          ru: {
-            title: "МиГ-31 // Foxhound", crew: "2, тандемом", speed: "3000 км/ч · 2,83 М",
-            range: "3300 км", ceiling: "20 600 м", engines: "2 × Д-30Ф6",
-            mtow: "46 200 кг", nick: "«Лисья гончая»",
-          },
+          title: "MiG-31 // Foxhound", crew: "2, tandem", speed: "3,000 km/h · Mach 2.83",
+          range: "3,300 km", ceiling: "20,600 m", engines: "2 × D-30F6",
+          mtow: "46,200 kg", nick: "“Foxhound”",
         },
         tu160: {
           viewBox: "0 0 280 300", nickIcon: "pets", flight: "18.12.1981",
-          en: {
-            title: "Tu-160 // White Swan", crew: "4 crew", speed: "2,200 km/h · Mach 2.05",
-            range: "13,950 km", ceiling: "16,000 m", engines: "4 × NK-32",
-            mtow: "275,000 kg", nick: "“White Swan” (Blackjack)",
-          },
-          ru: {
-            title: "Ту-160 // Белый лебедь", crew: "4 человека", speed: "2200 км/ч · 2,05 М",
-            range: "13 950 км", ceiling: "16 000 м", engines: "4 × НК-32",
-            mtow: "275 000 кг", nick: "«Белый лебедь»",
-          },
+          title: "Tu-160 // White Swan", crew: "4 crew", speed: "2,200 km/h · Mach 2.05",
+          range: "13,950 km", ceiling: "16,000 m", engines: "4 × NK-32",
+          mtow: "275,000 kg", nick: "“White Swan” (Blackjack)",
         },
       };
 
       const root = document.documentElement;
-      let lang = localStorage.getItem("lang") || "en";
       let theme = localStorage.getItem("theme") || "night";
       let activePlane = "su34";
 
@@ -778,16 +707,15 @@
       function renderPlane(id, animate = false) {
         const p = planes[id] || planes.su34;
         activePlane = planes[id] ? id : "su34";
-        const d = p[lang];
-        document.getElementById("specs-title").textContent = d.title;
-        document.getElementById("spec-crew").textContent = d.crew;
-        document.getElementById("spec-speed").textContent = d.speed;
-        document.getElementById("spec-range").textContent = d.range;
-        document.getElementById("spec-ceiling").textContent = d.ceiling;
-        document.getElementById("spec-engines").textContent = d.engines;
+        document.getElementById("specs-title").textContent = p.title;
+        document.getElementById("spec-crew").textContent = p.crew;
+        document.getElementById("spec-speed").textContent = p.speed;
+        document.getElementById("spec-range").textContent = p.range;
+        document.getElementById("spec-ceiling").textContent = p.ceiling;
+        document.getElementById("spec-engines").textContent = p.engines;
         document.getElementById("spec-flight").textContent = p.flight;
-        document.getElementById("spec-mtow").textContent = d.mtow;
-        document.getElementById("spec-nick").textContent = d.nick;
+        document.getElementById("spec-mtow").textContent = p.mtow;
+        document.getElementById("spec-nick").textContent = p.nick;
         document.getElementById("spec-nick-icon").textContent = p.nickIcon;
         specsJet.setAttribute("viewBox", p.viewBox);
         specsJet.querySelector("use").setAttribute("href", `#${activePlane}`);
@@ -816,37 +744,17 @@
         });
       });
 
-      function applyLang() {
-        const t = copy[lang];
-        root.lang = lang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.dataset.i18n;
-          if (t[k] !== undefined) el.textContent = t[k];
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          const k = el.dataset.i18nHtml;
-          if (t[k] !== undefined) el.innerHTML = t[k];
-        });
-        document.getElementById("language-label").textContent = lang.toUpperCase();
-        renderPlane(activePlane, false);
-        applyTheme();
-      }
       function applyTheme() {
         root.dataset.theme = theme;
         const btn = document.getElementById("theme-toggle");
         document.getElementById("theme-icon").textContent = theme === "night" ? "light_mode" : "dark_mode";
-        btn.setAttribute("aria-label", copy[lang][theme === "night" ? "day" : "night"]);
+        btn.setAttribute("aria-label", theme === "night" ? "Day mode" : "Night mode");
         document.querySelector('meta[name="theme-color"]').content = theme === "night" ? "#0f1720" : "#e4ebf0";
       }
       document.getElementById("theme-toggle").addEventListener("click", () => {
         theme = theme === "night" ? "day" : "night";
         localStorage.setItem("theme", theme);
         applyTheme();
-      });
-      document.getElementById("language-widget").addEventListener("click", () => {
-        lang = lang === "en" ? "ru" : "en";
-        localStorage.setItem("lang", lang);
-        applyLang();
       });
 
       // Afterburner: light up the button and send a Su-34 across the screen.
@@ -877,7 +785,8 @@
       }, { threshold: 0.12 });
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-      applyLang();
+      renderPlane(activePlane, false);
+      applyTheme();
     </script>
   </body>
 </html>
