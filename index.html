@@ -302,12 +302,13 @@
       .panels { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; }
       .panel { position: relative; overflow: hidden; border-radius: 46px; padding: clamp(24px, 4vw, 42px); }
       .panel.light { background: var(--card); color: var(--card-on); }
-      .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; gap: 12px; }
+      .panel-head { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; gap: 12px; }
       .panel-head h3 { margin: 0; font-size: 1.5rem; letter-spacing: 0.04em; }
       .panel-head .tag { font-size: 0.76rem; letter-spacing: 0.14em; color: var(--hud); }
       .panel.light .panel-head .tag { color: var(--accent); }
-      .panel-jet { position: absolute; right: 6%; top: 50%; width: 220px; transform: translateY(-40%); color: var(--dark-on); opacity: 0.06; pointer-events: none; }
+      .panel-jet { position: absolute; right: 4%; top: 50%; width: 240px; max-height: 82%; transform: translateY(-50%) rotate(-12deg); color: var(--dark-on); opacity: 0.06; pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.55s var(--expressive); }
       .specs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; }
+      .specs.swap { animation: specIn 0.28s var(--expressive); }
       .spec {
         min-height: 86px; padding: 14px 16px; border-radius: 18px; background: var(--dark-2);
         display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 10px;
@@ -317,15 +318,20 @@
       .value { display: block; margin-top: 4px; font-size: 1.05rem; font-weight: 600; }
       .hangar { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
       .plane {
+        width: 100%; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer;
         display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px;
         padding: 12px 14px; border-radius: 18px; background: var(--card-2);
-        transition: transform 0.5s var(--expressive);
+        outline: 2px solid transparent;
+        transition: transform 0.5s var(--expressive), outline-color 0.25s var(--ease), background-color 0.25s var(--ease);
       }
       .plane:hover { transform: translateX(4px); }
+      .plane:active { transform: scale(0.985); }
+      .plane:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .plane svg { width: 44px; height: 44px; justify-self: center; color: var(--card-on); }
-      .plane.fav { outline: 2px solid var(--red); }
-      .plane .rank { font-size: 0.8rem; opacity: 0.6; }
-      .plane.fav .rank { color: var(--red); opacity: 1; }
+      .plane.active { outline-color: var(--red); }
+      .plane .rank { font-size: 0.8rem; opacity: 0.6; transition: color 0.25s var(--ease), opacity 0.25s var(--ease); }
+      .plane.active .rank { color: var(--red); opacity: 1; }
+      .plane.fav:not(.active) .rank { color: var(--red); opacity: 0.72; }
 
       footer {
         display: flex; justify-content: space-between; gap: 16px; padding-top: 30px; margin-top: 20px;
@@ -356,6 +362,7 @@
       .reveal.in { opacity: 1; transform: none; }
 
       @keyframes blink { 50% { opacity: 0.15; } }
+      @keyframes specIn { from { opacity: 0.35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
       @keyframes sweep { to { transform: translate(-50%, -50%) rotate(360deg); } }
       @keyframes ticker { to { transform: translateX(-50%); } }
       @keyframes drift { 50% { transform: translate(-10px, calc(-50% + 8px)); } }
@@ -610,33 +617,34 @@
 
       <section class="section panels" aria-label="Aviation">
         <article class="panel dark-card reveal" id="fullback">
+          <svg class="panel-jet" id="specs-jet" viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg>
           <div class="panel-head">
-            <h3 class="stencil" data-i18n="specsTitle">Su-34 // Fullback</h3>
+            <h3 class="stencil" id="specs-title">Su-34 // Fullback</h3>
             <span class="tag mono" data-i18n="specsTag">Spec sheet</span>
           </div>
-          <ul class="specs">
-            <li class="spec"><span class="material-symbols-rounded">group</span><span><span class="label mono" data-i18n="crew">Crew</span><span class="value" data-i18n="crewV">2, side by side</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">speed</span><span><span class="label mono" data-i18n="maxSpeed">Max speed</span><span class="value" data-i18n="maxSpeedV">1,900 km/h · Mach 1.8</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">route</span><span><span class="label mono" data-i18n="range">Ferry range</span><span class="value" data-i18n="rangeV">4,000 km</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">height</span><span><span class="label mono" data-i18n="ceiling">Service ceiling</span><span class="value" data-i18n="ceilingV">17,000 m</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">mode_fan</span><span><span class="label mono" data-i18n="engines">Engines</span><span class="value">2 × AL-31F-M1</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">flight_takeoff</span><span><span class="label mono" data-i18n="firstFlight">First flight</span><span class="value">13.04.1990</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">weight</span><span><span class="label mono" data-i18n="mtow">Max takeoff weight</span><span class="value" data-i18n="mtowV">45,100 kg</span></span></li>
-            <li class="spec"><span class="material-symbols-rounded">pets</span><span><span class="label mono" data-i18n="nickname">Nickname</span><span class="value" data-i18n="nicknameV">“Duckling” (Утёнок)</span></span></li>
+          <ul class="specs" id="specs-list">
+            <li class="spec"><span class="material-symbols-rounded">group</span><span><span class="label mono" data-i18n="crew">Crew</span><span class="value" id="spec-crew">2, side by side</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">speed</span><span><span class="label mono" data-i18n="maxSpeed">Max speed</span><span class="value" id="spec-speed">1,900 km/h · Mach 1.8</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">route</span><span><span class="label mono" data-i18n="range">Ferry range</span><span class="value" id="spec-range">4,000 km</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">height</span><span><span class="label mono" data-i18n="ceiling">Service ceiling</span><span class="value" id="spec-ceiling">17,000 m</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">mode_fan</span><span><span class="label mono" data-i18n="engines">Engines</span><span class="value" id="spec-engines">2 × AL-31F-M1</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">flight_takeoff</span><span><span class="label mono" data-i18n="firstFlight">First flight</span><span class="value" id="spec-flight">13.04.1990</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded">weight</span><span><span class="label mono" data-i18n="mtow">Max takeoff weight</span><span class="value" id="spec-mtow">45,100 kg</span></span></li>
+            <li class="spec"><span class="material-symbols-rounded" id="spec-nick-icon">pets</span><span><span class="label mono" data-i18n="nickname">Nickname</span><span class="value" id="spec-nick">“Duckling” (Утёнок)</span></span></li>
           </ul>
         </article>
 
         <article class="panel light reveal" id="hangar">
           <div class="panel-head">
             <h3 class="stencil" data-i18n="hangarTitle">Hangar</h3>
-            <span class="tag mono" data-i18n="hangarTag">Top 5</span>
+            <span class="tag mono" data-i18n="hangarTag">Top 5 · Specs</span>
           </div>
           <ul class="hangar">
-            <li class="plane fav"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-34</span><span class="label mono">Fullback</span></span><span class="rank mono">#1 ★</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su35s" /></svg><span><span class="value">Su-35S</span><span class="label mono">Flanker-E</span></span><span class="rank mono">#2</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su57" /></svg><span><span class="value">Su-57</span><span class="label mono">Felon</span></span><span class="rank mono">#3</span></li>
-            <li class="plane"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#mig31" /></svg><span><span class="value">MiG-31</span><span class="label mono">Foxhound</span></span><span class="rank mono">#4</span></li>
-            <li class="plane"><svg viewBox="0 0 280 300" aria-hidden="true"><use href="#tu160" /></svg><span><span class="value">Tu-160</span><span class="label mono" data-i18n="swan">White Swan</span></span><span class="rank mono">#5</span></li>
+            <li><button type="button" class="plane fav active" data-plane="su34" aria-pressed="true"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su34" /></svg><span><span class="value">Su-34</span><span class="label mono">Fullback</span></span><span class="rank mono">#1 ★</span></button></li>
+            <li><button type="button" class="plane" data-plane="su35s" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su35s" /></svg><span><span class="value">Su-35S</span><span class="label mono">Flanker-E</span></span><span class="rank mono">#2</span></button></li>
+            <li><button type="button" class="plane" data-plane="su57" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#su57" /></svg><span><span class="value">Su-57</span><span class="label mono">Felon</span></span><span class="rank mono">#3</span></button></li>
+            <li><button type="button" class="plane" data-plane="mig31" aria-pressed="false"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#mig31" /></svg><span><span class="value">MiG-31</span><span class="label mono">Foxhound</span></span><span class="rank mono">#4</span></button></li>
+            <li><button type="button" class="plane" data-plane="tu160" aria-pressed="false"><svg viewBox="0 0 280 300" aria-hidden="true"><use href="#tu160" /></svg><span><span class="value">Tu-160</span><span class="label mono" data-i18n="swan">White Swan</span></span><span class="rank mono">#5</span></button></li>
           </ul>
         </article>
       </section>
@@ -669,11 +677,10 @@
           lead: 'Military aviation enthusiast from <b>Russia</b>. I live for the roar of twin afterburners, read spec sheets like novels and can spot a <b>Su-34 Fullback</b> by its platypus nose from a mile away.',
           message: "Message me", pilot: "Pilot", duckling: "«Duckling»", city: "Yekaterinburg", burner: "Burner",
           findOnline: "Find me<br />online", linksIndex: "01 / Links",
-          specsTitle: "Su-34 // Fullback", specsTag: "Spec sheet", crew: "Crew", crewV: "2, side by side",
-          maxSpeed: "Max speed", maxSpeedV: "1,900 km/h · Mach 1.8", range: "Ferry range", rangeV: "4,000 km",
-          ceiling: "Service ceiling", ceilingV: "17,000 m", engines: "Engines", firstFlight: "First flight",
-          mtow: "Max takeoff weight", mtowV: "45,100 kg", nickname: "Nickname", nicknameV: "“Duckling” (Утёнок)",
-          hangarTitle: "Hangar", hangarTag: "Top 5", swan: "White Swan",
+          specsTag: "Spec sheet", crew: "Crew", maxSpeed: "Max speed", range: "Ferry range",
+          ceiling: "Service ceiling", engines: "Engines", firstFlight: "First flight",
+          mtow: "Max takeoff weight", nickname: "Nickname",
+          hangarTitle: "Hangar", hangarTag: "Top 5 · Specs", swan: "White Swan",
           footer: "Cleared for takeoff · Yekaterinburg", day: "Day mode", night: "Night mode",
         },
         ru: {
@@ -682,18 +689,132 @@
           lead: 'Фанат военной авиации из <b>России</b>. Обожаю рёв двух форсажей, читаю ТТХ как романы и узнаю <b>Су-34</b> по его утиному носу за километр.',
           message: "Написать", pilot: "Пилот", duckling: "«Утёнок»", city: "Екатеринбург", burner: "Форсаж",
           findOnline: "Где меня<br />найти", linksIndex: "01 / Соцсети",
-          specsTitle: "Су-34 // Утёнок", specsTag: "ТТХ", crew: "Экипаж", crewV: "2, рядом",
-          maxSpeed: "Макс. скорость", maxSpeedV: "1900 км/ч · 1,8 М", range: "Перегоночная дальность", rangeV: "4000 км",
-          ceiling: "Практический потолок", ceilingV: "17 000 м", engines: "Двигатели", firstFlight: "Первый полёт",
-          mtow: "Макс. взлётная масса", mtowV: "45 100 кг", nickname: "Прозвище", nicknameV: "«Утёнок» (Fullback)",
-          hangarTitle: "Ангар", hangarTag: "Топ 5", swan: "Белый лебедь",
+          specsTag: "ТТХ", crew: "Экипаж", maxSpeed: "Макс. скорость", range: "Перегоночная дальность",
+          ceiling: "Практический потолок", engines: "Двигатели", firstFlight: "Первый полёт",
+          mtow: "Макс. взлётная масса", nickname: "Прозвище",
+          hangarTitle: "Ангар", hangarTag: "Топ 5 · ТТХ", swan: "Белый лебедь",
           footer: "Взлёт разрешаю · Екатеринбург", day: "Дневной режим", night: "Ночной режим",
+        },
+      };
+
+      const planes = {
+        su34: {
+          viewBox: "0 0 200 300", nickIcon: "pets", flight: "13.04.1990",
+          en: {
+            title: "Su-34 // Fullback", crew: "2, side by side", speed: "1,900 km/h · Mach 1.8",
+            range: "4,000 km", ceiling: "17,000 m", engines: "2 × AL-31F-M1",
+            mtow: "45,100 kg", nick: "“Duckling” (Утёнок)",
+          },
+          ru: {
+            title: "Су-34 // Утёнок", crew: "2, рядом", speed: "1900 км/ч · 1,8 М",
+            range: "4000 км", ceiling: "17 000 м", engines: "2 × АЛ-31Ф-М1",
+            mtow: "45 100 кг", nick: "«Утёнок» (Fullback)",
+          },
+        },
+        su35s: {
+          viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "19.02.2008",
+          en: {
+            title: "Su-35S // Flanker-E", crew: "1 pilot", speed: "2,400 km/h · Mach 2.25",
+            range: "4,500 km", ceiling: "18,000 m", engines: "2 × AL-41F1S",
+            mtow: "34,500 kg", nick: "“Super Flanker”",
+          },
+          ru: {
+            title: "Су-35С // Flanker-E", crew: "1 пилот", speed: "2400 км/ч · 2,25 М",
+            range: "4500 км", ceiling: "18 000 м", engines: "2 × АЛ-41Ф1С",
+            mtow: "34 500 кг", nick: "«Супер-Фланкер»",
+          },
+        },
+        su57: {
+          viewBox: "0 0 200 300", nickIcon: "military_tech", flight: "29.01.2010",
+          en: {
+            title: "Su-57 // Felon", crew: "1 pilot", speed: "2,135 km/h · Mach 2.0",
+            range: "3,500 km", ceiling: "20,000 m", engines: "2 × AL-41F1",
+            mtow: "35,480 kg", nick: "Felon (PAK FA)",
+          },
+          ru: {
+            title: "Су-57 // Felon", crew: "1 пилот", speed: "2135 км/ч · 2,0 М",
+            range: "3500 км", ceiling: "20 000 м", engines: "2 × АЛ-41Ф1",
+            mtow: "35 480 кг", nick: "ПАК ФА (Т-50 / Felon)",
+          },
+        },
+        mig31: {
+          viewBox: "0 0 200 300", nickIcon: "pets", flight: "16.09.1975",
+          en: {
+            title: "MiG-31 // Foxhound", crew: "2, tandem", speed: "3,000 km/h · Mach 2.83",
+            range: "3,300 km", ceiling: "20,600 m", engines: "2 × D-30F6",
+            mtow: "46,200 kg", nick: "“Foxhound”",
+          },
+          ru: {
+            title: "МиГ-31 // Foxhound", crew: "2, тандемом", speed: "3000 км/ч · 2,83 М",
+            range: "3300 км", ceiling: "20 600 м", engines: "2 × Д-30Ф6",
+            mtow: "46 200 кг", nick: "«Лисья гончая»",
+          },
+        },
+        tu160: {
+          viewBox: "0 0 280 300", nickIcon: "pets", flight: "18.12.1981",
+          en: {
+            title: "Tu-160 // White Swan", crew: "4 crew", speed: "2,200 km/h · Mach 2.05",
+            range: "13,950 km", ceiling: "16,000 m", engines: "4 × NK-32",
+            mtow: "275,000 kg", nick: "“White Swan” (Blackjack)",
+          },
+          ru: {
+            title: "Ту-160 // Белый лебедь", crew: "4 человека", speed: "2200 км/ч · 2,05 М",
+            range: "13 950 км", ceiling: "16 000 м", engines: "4 × НК-32",
+            mtow: "275 000 кг", nick: "«Белый лебедь»",
+          },
         },
       };
 
       const root = document.documentElement;
       let lang = localStorage.getItem("lang") || "en";
       let theme = localStorage.getItem("theme") || "night";
+      let activePlane = "su34";
+
+      const specsPanel = document.getElementById("fullback");
+      const specsList = document.getElementById("specs-list");
+      const specsJet = document.getElementById("specs-jet");
+      const planeButtons = document.querySelectorAll(".plane[data-plane]");
+
+      function renderPlane(id, animate = false) {
+        const p = planes[id] || planes.su34;
+        activePlane = planes[id] ? id : "su34";
+        const d = p[lang];
+        document.getElementById("specs-title").textContent = d.title;
+        document.getElementById("spec-crew").textContent = d.crew;
+        document.getElementById("spec-speed").textContent = d.speed;
+        document.getElementById("spec-range").textContent = d.range;
+        document.getElementById("spec-ceiling").textContent = d.ceiling;
+        document.getElementById("spec-engines").textContent = d.engines;
+        document.getElementById("spec-flight").textContent = p.flight;
+        document.getElementById("spec-mtow").textContent = d.mtow;
+        document.getElementById("spec-nick").textContent = d.nick;
+        document.getElementById("spec-nick-icon").textContent = p.nickIcon;
+        specsJet.setAttribute("viewBox", p.viewBox);
+        specsJet.querySelector("use").setAttribute("href", `#${activePlane}`);
+        planeButtons.forEach((btn) => {
+          const isCurrent = btn.dataset.plane === activePlane;
+          btn.classList.toggle("active", isCurrent);
+          btn.setAttribute("aria-pressed", String(isCurrent));
+        });
+        if (animate) {
+          specsList.classList.remove("swap");
+          void specsList.offsetWidth;
+          specsList.classList.add("swap");
+        }
+      }
+
+      planeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.plane;
+          renderPlane(id, id !== activePlane);
+          if (window.innerWidth <= 960) {
+            const rect = specsPanel.getBoundingClientRect();
+            if (rect.top < 72 || rect.top > window.innerHeight * 0.5) {
+              specsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
 
       function applyLang() {
         const t = copy[lang];
@@ -707,6 +828,7 @@
           if (t[k] !== undefined) el.innerHTML = t[k];
         });
         document.getElementById("language-label").textContent = lang.toUpperCase();
+        renderPlane(activePlane, false);
         applyTheme();
       }
       function applyTheme() {
